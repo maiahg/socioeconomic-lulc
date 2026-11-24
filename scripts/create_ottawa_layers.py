@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create Ottawa population, household, and family layers for census years."""
+"""Create Ottawa population, household, commuting, and income layers for census years."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import argparse
 from pathlib import Path
 
 from create_ottawa_household_layers import generate_year as generate_household_layers
+from create_ottawa_commuting_income_layers import generate_for_year
 from create_ottawa_population_layer import (
     CENSUS_SPECS,
     generate_population_layer,
@@ -65,6 +66,8 @@ def main() -> None:
             land_use_metadata_path,
             args.overwrite,
         )
+        print("Commuting and income layers")
+        generate_for_year(year, project_dir, args.overwrite)
 
 
 if __name__ == "__main__":
